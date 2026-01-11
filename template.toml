@@ -1,0 +1,33 @@
+name = "clack-plugin-audio-kickstart"
+kickstart_version = 1
+directory = "{{ project_name }}"
+
+[[variables]]
+name = "project_name"
+default = "my_clack_plugin"
+prompt = "your plugin name (use snake_case)"
+
+[[variables]]
+name = "struct_prefix"
+default = "{{ project_name | replace(from='_', to=' ') | title | replace(from=' ', to='') | trim_end_matches(pat='Plugin')}}"
+prompt = "your struct prefix (use UpperCamelCase)"
+
+[[variables]]
+name = "plugin_name"
+default = "{{ project_name | replace(from='_', to=' ') | title }}"
+prompt = "your plugin name (use Title Case)"
+
+[[variables]]
+name = "author"
+default = "Your Name"
+prompt = "author's name"
+
+[[variables]]
+name = "clap_id"
+default = "com.your-domain.{{ project_name | replace(from='_', to='-') }}"
+prompt = "CLAP ID for your plugin"
+
+[[variables]]
+name = "year"
+default = "2026"
+prompt = "year of first publication of the plugin"
