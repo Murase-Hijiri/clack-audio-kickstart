@@ -69,9 +69,15 @@ impl<'a> PluginAudioProcessor<'a, {{ struct_prefix }}PluginShared, {{ struct_pre
             // Get the volume value after all parameter changes have been handled.
             let volume = self.shared.params.get_volume();
 
-            for buf in channel_buffers.iter_mut().flatten() {
-                for sample in buf.iter_mut() {
-                    *sample *= volume
+            if let Some(Some(left_buf)) = channel_buffers.get_mut(0) {
+                for sample in left_buf.iter_mut() {
+                    *sample *= volume;
+                }
+            }
+
+            if let Some(Some(right_buf)) = channel_buffers.get_mut(1) {
+                for sample in right_buf.iter_mut() {
+                    *sample *= volume;
                 }
             }
         }

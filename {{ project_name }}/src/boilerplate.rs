@@ -92,7 +92,7 @@ impl PluginAudioPortsImpl for {{ struct_prefix }}PluginMainThread<'_> {
     }
 }
 // --------------------------------------------------------------------------------
-// --- SECTION 5: Construct the Plugin  ---
+// --- SECTION 4: Construct the Plugin  ---
 // --------------------------------------------------------------------------------
 // This section depends on many clack_extension modules
 // and PluginShared, MainThread and AudioProcessor (in `audio_processor.rs`).

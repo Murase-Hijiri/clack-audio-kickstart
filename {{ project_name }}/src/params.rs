@@ -24,7 +24,7 @@ use crate::{
 };
 
 /// The unique identifier for the Volume parameter.
-pub const PARAM_VOLUME_ID: ClapId = ClapId::new(1);
+pub(crate) const PARAM_VOLUME_ID: ClapId = ClapId::new(1);
 
 /// The default value of the volume parameter.
 const DEFAULT_VOLUME: f32 = 1.0;
@@ -35,7 +35,7 @@ const DEFAULT_VOLUME: f32 = 1.0;
 ///
 /// This struct will be used both by the [`{{ struct_prefix }}PluginMainThread`] (which the host will use to query the value of our parameters),
 /// and by the [`{{ struct_prefix }}PluginAudioProcessor`], which will actually modulate the audio samples.
-pub struct {{ struct_prefix }}Params {
+pub(crate) struct {{ struct_prefix }}Params {
     /// The current value of the volume parameter.
     volume: AtomicF32,
 }
